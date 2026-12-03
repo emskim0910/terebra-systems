@@ -5,7 +5,7 @@
 // To change the number of frames, re-render them and edit FRAMES below.
 
 // The published site serves every picture and the video only encrypted (<file>.bin, AES-256-GCM,
-// made by tools/site_seal.py at each deploy with a fresh key written into the line below).
+// made by tools/site_seal.py at each deploy; the key written into the line below is the same every deploy).
 // Here they are fetched, decrypted, and shown from in-memory copies. In a local preview the key
 // is empty and the plain files are used as they are.
 const SITE_KEY = "";

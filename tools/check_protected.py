@@ -40,7 +40,7 @@ How it decides (rewritten 2026-11-24 after an independent review broke the first
      a plain .webp, .mp4 or .webm in a commit is refused. Plain files are allowed only on disk
      (--tree), where the publish job decrypts them and this check verifies their pins.
  10. SEALED ON THE SITE (added 2026-12-03). The publish job runs tools/site_seal.py, which encrypts
-     every picture and video of the published copy with a fresh AES-256-GCM key per deploy, writes
+     every picture and video of the published copy with an AES-256-GCM key derived from MEDIA_KEY, writes
      the key into the published app.js, and deletes the plain files, so the site serves only
      ciphertext. index.html must name media only in data- attributes, never in src or poster.
 """

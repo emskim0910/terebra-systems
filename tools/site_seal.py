@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Seal the published copy of the site: every picture and video becomes <file>.bin, AES-256-GCM.
 
-  python3 tools/site_seal.py _site        (the publish job runs this on the folder it is about to deploy)
+  MEDIA_KEY=... python3 tools/site_seal.py _site    (the publish job runs this on the folder it deploys)
 
-A fresh random key is made on every deploy and written into the published assets/app.js, which
-decrypts each file in the browser. The published site then serves no plain .webp, .mp4 or .webm:
+The key is derived from the MEDIA_KEY secret (HMAC-SHA256, one way, so it reveals nothing about that
+secret) and written into the published assets/app.js, which decrypts each file in the browser. It is
+the same on every deploy on purpose: a per-deploy key broke every browser that still had the previous
+deploy's app.js cached (2026-12-03), since GitHub Pages lets browsers cache files for ten minutes. The published site then serves no plain .webp, .mp4 or .webm:
 fetching a picture or video by its address gives only ciphertext, and so does anything that copies
 the files without running the page (scrapers, image search, archives). It is a barrier, not secrecy:
 the key ships with the page, so someone who runs the page's own script can still decrypt.
 The file's path is bound in as associated data, so a file cannot be swapped for another one.
 """
 import base64
+import hashlib
+import hmac
 import os
 import secrets
 import sys
@@ -19,7 +23,10 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 MEDIA = (".webp", ".mp4", ".webm")
 root = sys.argv[1]
-key = secrets.token_bytes(32)
+secret = os.environ.get("MEDIA_KEY", "")
+if not secret:
+    sys.exit("site_seal: MEDIA_KEY is not set")
+key = hmac.new(secret.encode(), b"gopher-site-seal-v1", hashlib.sha256).digest()
 box = AESGCM(key)
 sealed = 0
 for base, _dirs, names in os.walk(os.path.join(root, "assets")):
