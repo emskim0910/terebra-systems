@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GOPHER · Ethan Kim · Terebra Systems</title>
+  <meta name="description" content="GOPHER: a self-propelled, tethered unmanned underground vehicle that anchors itself in its own bore. Patent pending." />
+  <meta name="theme-color" content="#08090c" />
+  <meta name="robots" content="noarchive, noimageindex, noai, noimageai" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=13" />
+  <link rel="stylesheet" href="assets/mobile.css?v=1" media="(max-width: 860px)" />
+</head>
+<body>
+
+<!--
+  EDITING THIS PAGE
+  Everything you read on the site is plain text in this file. Change the words and save.
+  Rules before adding anything:
+    1. Keep every statement to what the filed patent specification and drawings say.
+    2. Never add CAD, STEP, STL, PDF, or spreadsheet files to this folder. Pictures only (.webp),
+       plus the one build video in assets/video (MP4 and WebM, no sound, no metadata).
+       Pictures and video go into git only encrypted: after changing one, run
+       MEDIA_KEY=$(cat ~/gopher-media-key.txt) sh tools/media.sh encrypt   and commit media/.
+       tools/check_protected.py refuses a commit that breaks this.
+    3. Keep it short. One sentence under a heading, one sentence in a card.
+    4. After changing assets/style.css, assets/mobile.css, or assets/app.js, raise the v= number on its line in this file
+       (style.css?v=2 becomes ?v=3). Otherwise browsers show the new page with the old styling for
+       about ten minutes.
+    5. Pictures and the video are named in data-src / data-poster / data-webm / data-mp4, not src:
+       the published site serves them only encrypted, and assets/app.js decrypts them in the browser.
+       Leave the Content-Security-Policy line at the top alone. It tells browsers to load only this
+       site's own script, styles, and pictures (plus the two font hosts) and to fetch no data, so no
+       model file can ever be pulled into the page. Anything embedded from another site will not show.
+
+  TWO VERSIONS, ONE PAGE
+  Desktop and phone share the words in this file. How each one looks is kept apart:
+    assets/style.css    the desktop version, and what both share
+    assets/mobile.css   the phone version (windows 860px wide or less); change it freely, the
+                        desktop does not read it
+  To show something on one version only, add class="mobile-only" or class="desktop-only" to it.
+-->
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name"><span>ETHAN <b>KIM</b></span><span class="brand-sep" aria-hidden="true"></span><span>TEREBRA <b>SYSTEMS</b></span></span>
+  </a>
+  <nav class="topnav">
+    <a href="#overview">Overview</a>
+    <a href="#missions">Missions</a>
+    <a href="#motion">Motion</a>
+    <a href="#status">Status</a>
+    <a class="btn btn-primary btn-small" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero: the exploded exterior view is pinned while the text scrolls; scrolling assembles the vehicle.
+       It is a sequence of flat images (assets/hero), not a 3D model: outside surfaces only, no perspective. -->
+  <section class="hero" id="hero">
+    <div class="hero-stage">
+      <div class="hero-copy">
+        <p class="eyebrow">Patent Pending</p>
+        <h1>GOPHER: Remote<br />Access <span class="accent">Below<br />Contested Ground.</span></h1>
+        <p class="lede">
+          The first subterranean vehicle for counter-tunnel and rescue missions. It bores its own
+          way in and keeps a buried supply line behind it.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#missions">Missions</a>
+          <a class="btn btn-ghost" href="#motion">How It Moves</a>
+        </div>
+        <p class="scroll-cue"><span class="cue-dot"></span>Scroll To Assemble</p>
+      </div>
+      <div class="hero-model">
+        <canvas id="wire" aria-label="Exterior line drawing of the GOPHER vehicle, assembling as the page scrolls"></canvas>
+        <div class="model-status" id="model-status">Loading…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="block" id="overview">
+    <div class="block-head">
+      <p class="eyebrow">Overview</p>
+      <h2>Ground-Operated Platform For Hazardous Excavation, Remote.</h2>
+      <p class="lede">
+        The world's first remote micro-boring platform for national security and emergency
+        response, reaching collapsed structures and contested spaces that people cannot safely enter.
+      </p>
+    </div>
+
+    <figure class="figure side">
+      <img data-src="assets/side-view.webp" alt="Side view of the assembled vehicle, exterior only" width="1800" height="330" draggable="false" />
+    </figure>
+
+    <div class="features three">
+      <article class="feature">
+        <p class="feature-num">01</p>
+        <h3>Walks Out Of Its Launch Tube</h3>
+        <p>It launches under its own dual-anchor cycle, with no separate pusher.</p>
+      </article>
+      <article class="feature">
+        <p class="feature-num">02</p>
+        <h3>Reacts Its Own Thrust</h3>
+        <p>Both anchor sets react thrust against the bore wall, not the vehicle's weight.</p>
+      </article>
+      <article class="feature">
+        <p class="feature-num">03</p>
+        <h3>Keeps Its Supply Line</h3>
+        <p>Discharged spoil buries the tether, which remains the supply line.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Missions -->
+  <section class="block alt" id="missions">
+    <div class="block-head">
+      <p class="eyebrow">Missions</p>
+      <h2>Subterranean Access Where None Exists.</h2>
+      <p class="lede">Where there is no access from above, GOPHER is intended to bore in from a launch drift.</p>
+    </div>
+
+    <div class="split">
+      <figure class="figure video">
+        <video autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback" data-poster="assets/video/gopher-build-full-poster.webp" data-webm="assets/video/gopher-build-full.webm" data-mp4="assets/video/gopher-build-full.mp4" width="1920" height="1080" aria-label="The vehicle in half section, assembled step by step from the cutterhead to the tail">
+        </video>
+      </figure>
+      <div class="features stack">
+        <article class="feature">
+          <p class="feature-num">Security</p>
+          <h3>Counter-Subterranean Operations</h3>
+          <p>Allows operators to characterize, access, and deny hostile underground infrastructure while personnel stay outside contested spaces.</p>
+        </article>
+        <article class="feature">
+          <p class="feature-num">Rescue</p>
+          <h3>Search-And-Rescue Support</h3>
+          <p>Breaks through the side rib of an occupied drift, led by a pilot bit.</p>
+        </article>
+        <article class="feature">
+          <p class="feature-num">Access</p>
+          <h3>Inspection And Infrastructure</h3>
+          <p>Inspection, sampling, sensor emplacement, and communications extension.</p>
+        </article>
+        <article class="feature">
+          <p class="feature-num">Off-World</p>
+          <h3>Extraterrestrial Operations</h3>
+          <p>May bore in regolith, ice-cemented regolith, or rock, at any inclination in low gravity.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Motion -->
+  <section class="block" id="motion">
+    <!-- Heading and steps share the left column; the figure sits right beside them. -->
+    <div class="split">
+      <div class="split-text">
+      <div class="block-head">
+        <p class="eyebrow">How It Moves</p>
+        <h2>One Set Always Grips.</h2>
+        <p class="lede">Two gripper sets alternate as anchors while the actuators extend and retract.</p>
+      </div>
+      <ol class="steps">
+        <li><span>7A</span><div><h3>Anchor</h3><p>Rear set grips, actuators retracted.</p></div></li>
+        <li><span>7B</span><div><h3>Push And Bore</h3><p>Actuators extend; the front body advances and the head bores.</p></div></li>
+        <li><span>7C</span><div><h3>Hand Over</h3><p>Front set grips and the head stops.</p></div></li>
+        <li><span>7D</span><div><h3>Draw Up</h3><p>Rear set releases; the actuators draw the rear body forward.</p></div></li>
+        <li><span>7E</span><div><h3>Reset</h3><p>Rear set grips again and the front set releases.</p></div></li>
+      </ol>
+      </div>
+      <figure class="figure short">
+        <img data-src="assets/figures/fig-07-advance-cycle.webp" alt="Five side views of the vehicle in its bore showing the advance cycle" width="1169" height="1534" draggable="false" />
+        <figcaption>FIG. 7A to 7E of the filed drawings.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Status and contact -->
+  <section class="block alt contact" id="status">
+    <div class="block-head">
+      <p class="eyebrow">Status</p>
+      <h2>Design Stage, Patent Pending.</h2>
+    </div>
+
+    <dl class="team">
+      <div><dt>Inventor</dt><dd>Ethan M. Kim<span>Sole Inventor</span></dd></div>
+      <div><dt>Patent</dt><dd>Provisional Filed<span>United States, November 8, 2026</span></dd></div>
+      <div><dt>Design</dt><dd>Revision G<span>Full-vehicle CAD model</span></dd></div>
+      <div id="contact"><dt>Contact</dt><dd><a href="mailto:ethan_m_kim@brown.edu">ethan_m_kim@brown.edu</a></dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 Ethan M. Kim · GOPHER · Patent Pending · All Rights Reserved. No design files are published.</p>
+</footer>
+
+<script type="module" src="assets/app.js?v=4"></script>
+</body>
+</html>

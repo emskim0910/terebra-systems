@@ -1,0 +1,35 @@
+/* GOPHER site: the phone version (2026-12-03).
+
+   This file applies only when the window is 860px wide or less. index.html loads it with
+   media="(max-width: 860px)", so a desktop never uses it. Everything a phone shows differently
+   from a desktop is here, so the phone layout can change without touching the desktop one.
+
+     style.css, outside any @media             what both versions share (colors, type, cards)
+     style.css, "@media (min-width: 861px)"    desktop only
+     mobile.css (this file)                    phone only
+
+   In index.html, class="mobile-only" shows an element on phones only, and class="desktop-only"
+   hides it on phones. Use them when the two versions should say or show something different.
+
+   After changing this file, raise the v= number on its line in index.html. */
+
+/* Top bar: no section links, and the two names stack so they clear the Contact button */
+.topnav a:not(.btn) { display: none; }
+.brand-name { flex-direction: column; align-items: flex-start; gap: 1px; font-size: 12.5px; line-height: 1.25; }
+.brand-sep { display: none; }
+
+/* Hero: drawing on top, text under it; the drawing stays pinned while the vehicle assembles */
+.hero { height: 140vh; }
+.hero-stage { grid-template-columns: 1fr; align-content: start; padding-top: 24px; gap: 8px; }
+.hero-model { height: 41vh; order: -1; }
+h1 { font-size: clamp(30px, 9vw, 44px); }
+.cta { margin-top: 14px; }
+.scroll-cue { margin-top: 16px; }
+@media (max-height: 700px) { .hero-model { height: 33vh; } }   /* short phones: keep the buttons on the first screen */
+
+/* Sections: a little less space above and below; text and figure stack in one column */
+.block { padding-top: 26px; padding-bottom: 26px; }
+.split { grid-template-columns: 1fr; }
+
+/* Show or hide by version */
+.desktop-only { display: none !important; }

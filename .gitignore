@@ -1,0 +1,21 @@
+# Deny by default. Nothing enters this repository unless it is listed below.
+# The same list is enforced, with content checks, by tools/check_protected.py.
+*
+!*/
+
+!.gitignore
+!.nojekyll
+!README.md
+!index.html
+!assets/style.css
+!assets/mobile.css
+!assets/app.js
+# pictures and video only as encrypted copies (sh tools/media.sh encrypt); the plain files stay local
+!media/**/*.enc
+!tools/check_protected.py
+!tools/media.sh
+!tools/site_seal.py
+!.githooks/pre-commit
+!.githooks/pre-merge-commit
+!.githooks/pre-push
+!.github/workflows/protect.yml
