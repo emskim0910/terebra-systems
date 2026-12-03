@@ -7,6 +7,12 @@
 !.nojekyll
 !README.md
 !index.html
+!404.html
+!overview/index.html
+!missions/index.html
+!motion/index.html
+!status/index.html
+!contact/index.html
 !assets/style.css
 !assets/mobile.css
 !assets/app.js

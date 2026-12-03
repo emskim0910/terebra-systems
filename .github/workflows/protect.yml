@@ -51,7 +51,7 @@ jobs:
           python3 tools/check_protected.py --tree
       # the published copy serves pictures and video only encrypted (fresh key each deploy)
       - run: |
-          mkdir _site && cp index.html _site/ && cp -r assets _site/
+          mkdir _site && cp index.html 404.html _site/ && cp -r assets overview missions motion status contact _site/
           python3 -m pip install --quiet "cryptography>=44,<45"
           python3 tools/site_seal.py _site
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5

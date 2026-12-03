@@ -58,6 +58,8 @@ MAX_CANVAS = 1900                # pixels, either side of any picture
 # path pattern -> (kind, max bytes, max decimal literals)
 MANIFEST = [
     (r"index\.html",                                   "text", 40 * KB, 30),
+    (r"(?:overview|missions|motion|status|contact)/index\.html", "text", 1 * KB, 0),
+    (r"404\.html",                                     "text", 1 * KB, 0),
     (r"README\.md",                                    "text", 8 * KB, 30),
     (r"assets/style\.css",                             "text", 20 * KB, 200),
     (r"assets/mobile\.css",                            "text", 12 * KB, 100),
