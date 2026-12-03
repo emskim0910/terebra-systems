@@ -317,3 +317,6 @@ body { font-size: 16px; line-height: 1.6; }
 
 /* Missions: the build video in place of FIG. 12 (12/3). Same panel as the figures; the video fills it like a picture. */
 .figure video { display: block; width: 100%; height: auto; background: #0b0e12; }
+
+/* In-page links land below the fixed header, so the section label is not hidden under it (12/3) */
+section[id] { scroll-margin-top: 64px; }

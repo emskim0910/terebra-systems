@@ -130,3 +130,26 @@ for (const v of document.querySelectorAll("video")) {
   v.addEventListener("contextmenu", (e) => e.preventDefault());
   v.addEventListener("dragstart", (e) => e.preventDefault());
 }
+
+// In-page links (nav, hero buttons, brand): scroll to the section without putting "#section" in the
+// address bar. The href stays, so the links still work if scripts are off. A link that arrives with a
+// "#section" still scrolls there; the "#..." is then dropped from the address.
+for (const a of document.querySelectorAll('a[href^="#"]')) {
+  a.addEventListener("click", (e) => {
+    const id = a.getAttribute("href").slice(1);
+    const target = id === "top" ? null : document.getElementById(id);
+    if (id !== "top" && !target) return;
+    e.preventDefault();
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+if (location.hash) {
+  const arrive = document.getElementById(location.hash.slice(1));
+  history.replaceState(null, "", location.pathname + location.search);
+  if (arrive) {                                        // again once fonts and the page are in, since they move the text
+    const go = () => arrive.scrollIntoView({ behavior: "instant", block: "start" });
+    requestAnimationFrame(go);
+    Promise.all([document.fonts.ready, new Promise((r) => (document.readyState === "complete" ? r() : addEventListener("load", r)))]).then(go);
+  }
+}
