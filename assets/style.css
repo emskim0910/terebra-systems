@@ -320,3 +320,6 @@ body { font-size: 16px; line-height: 1.6; }
 
 /* In-page links land below the fixed header, so the section label is not hidden under it (12/3) */
 section[id] { scroll-margin-top: 64px; }
+
+/* Missions lede on one line on desktop (12/3, his ask); phones wrap it */
+@media (min-width: 861px) { #missions .block-head .lede { max-width: none; } }
