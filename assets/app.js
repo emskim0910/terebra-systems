@@ -9,13 +9,15 @@
 // Here they are fetched, decrypted, and shown from in-memory copies. In a local preview the key
 // is empty and the plain files are used as they are.
 const SITE_KEY = "";
+// content fingerprint of each file, also written in at deploy: a changed picture gets a new address, so no browser shows a cached old one
+const MEDIA_V = {};
 const MIME = { webp: "image/webp", mp4: "video/mp4", webm: "video/webm" };
 let siteKey = null;
 function unb64(s) { return Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); }
 async function plainUrl(path) {
   if (!SITE_KEY) return path;
   siteKey = siteKey || crypto.subtle.importKey("raw", unb64(SITE_KEY), "AES-GCM", false, ["decrypt"]);
-  const res = await fetch(path + ".bin");
+  const res = await fetch(path + ".bin" + (MEDIA_V[path] ? "?h=" + MEDIA_V[path] : ""));
   if (!res.ok) throw new Error(path);
   const buf = await res.arrayBuffer();
   const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12), additionalData: new TextEncoder().encode(path) },

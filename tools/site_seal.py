@@ -13,6 +13,7 @@ the key ships with the page, so someone who runs the page's own script can still
 The file's path is bound in as associated data, so a file cannot be swapped for another one.
 """
 import base64
+import json
 import hashlib
 import hmac
 import os
@@ -29,6 +30,7 @@ if not secret:
 key = hmac.new(secret.encode(), b"gopher-site-seal-v1", hashlib.sha256).digest()
 box = AESGCM(key)
 sealed = 0
+versions = {}   # content fingerprint per file: a changed picture gets a new address, so no browser shows a cached old one
 for base, _dirs, names in os.walk(os.path.join(root, "assets")):
     for name in names:
         if name.endswith(MEDIA):
@@ -36,6 +38,7 @@ for base, _dirs, names in os.walk(os.path.join(root, "assets")):
             rel = os.path.relpath(path, root).replace(os.sep, "/")
             with open(path, "rb") as f:
                 data = f.read()
+            versions[rel] = hashlib.sha256(data).hexdigest()[:12]
             iv = secrets.token_bytes(12)
             with open(path + ".bin", "wb") as f:
                 f.write(iv + box.encrypt(iv, data, rel.encode()))
@@ -48,8 +51,13 @@ with open(js, encoding="utf-8") as f:
 marker = 'const SITE_KEY = "";'
 if text.count(marker) != 1:
     sys.exit("site_seal: the SITE_KEY line is missing from assets/app.js")
+text = text.replace(marker, 'const SITE_KEY = "%s";' % base64.b64encode(key).decode())
+vmarker = "const MEDIA_V = {};"
+if text.count(vmarker) != 1:
+    sys.exit("site_seal: the MEDIA_V line is missing from assets/app.js")
+text = text.replace(vmarker, "const MEDIA_V = %s;" % json.dumps(versions, sort_keys=True, separators=(",", ":")))
 with open(js, "w", encoding="utf-8", newline="\n") as f:
-    f.write(text.replace(marker, 'const SITE_KEY = "%s";' % base64.b64encode(key).decode()))
+    f.write(text)
 
 left = [n for _b, _d, ns in os.walk(root) for n in ns if n.endswith(MEDIA)]
 if left or not sealed:
