@@ -338,3 +338,15 @@ section[id] { scroll-margin-top: 64px; }
 
 /* Contact block (12/3): the facts row with no heading above it, so no rule or gap on top */
 .contact .team { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Footer wordmark (12/3), benchmarked on the PMARC Labs footer: Chakra Petch 700, white text fading from 22% to 5%
+   top to bottom, and the footer itself fading from the page black to a dark navy. The page background below the
+   footer (seen when a phone overscrolls) uses the same navy, so there is no band. */
+:root { --foot: #0b1226; }
+html { background: var(--foot); }
+.footer { position: relative; overflow: hidden; border-top: 0; background: linear-gradient(180deg, var(--bg-2), var(--foot)); }   /* starts at the contact band's color: no seam */
+.foot-wordmark { display: flex; justify-content: center; white-space: nowrap; user-select: none; pointer-events: none; margin: 18px 0 22px; }
+.foot-wordmark span { font-family: var(--font-display); font-weight: 700; line-height: 1;
+  font-size: clamp(26px, 7.2vw, 92px); letter-spacing: clamp(3px, 1.1vw, 10px); padding-left: clamp(3px, 1.1vw, 10px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
