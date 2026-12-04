@@ -70,6 +70,9 @@ MANIFEST = [
     (r"assets/video/gopher-build-full\.mp4",           "mp4", 1600 * KB, 0),
     (r"assets/video/gopher-build-full\.webm",          "webm", 1400 * KB, 0),
     (r"assets/video/gopher-build-full-poster\.webp",   "webp", 160 * KB, 0),
+    (r"assets/video/gopher-cycle\.mp4",                "mp4", 200 * KB, 0),
+    (r"assets/video/gopher-cycle\.webm",               "webm", 200 * KB, 0),
+    (r"assets/video/gopher-cycle-poster\.webp",        "webp", 60 * KB, 0),
     (r"tools/check_protected\.py",                     "text", 28 * KB, 30),
     (r"tools/media\.sh",                               "text", 4 * KB, 0),
     (r"tools/site_seal\.py",                           "text", 4 * KB, 0),
@@ -93,6 +96,9 @@ PAGE_POLICY = ("default-src 'none'; script-src 'self'; style-src 'self' " + "htt
 # rule 8: every picture and video, by SHA-256. A path may list several hashes: keep the old ones so
 # past commits still pass the history check, and add the new one when a file is deliberately replaced.
 PINNED = {
+    "assets/video/gopher-cycle.mp4": ["26ab64084a13566d16385744bce12d7de44768ab0ea101acc6c6139aa60012c1"],
+    "assets/video/gopher-cycle.webm": ["08102d2aea0e190bf9938cd6412c79b1011c5efa697bf14d0ed8b6de42ea1d13"],
+    "assets/video/gopher-cycle-poster.webp": ["fdfbb93a79c99a920b3f85d7cb8d01621022c3b1c08c4535bff60bb09845a263"],
     "assets/figures/fig-07-advance-cycle.webp": ["2e644b05a4f77fe793cdfb3a9da39934917fe8df19d9e8a973f9ad0bb16767a5", "27e1ab44dad10740d37c3a03c074bc421126305f9c369de64c4efb45611b5b28"],
     "assets/hero/f00.webp": ["270e27408c215af6af3be8ff3c1a41b155cfd61aa06687695abcb9279f9b65f3"],
     "assets/hero/f01.webp": ["c44be425719a476f2a46cf29b94aa8bd0e734b059d895bdc570b80374b5e4446"],

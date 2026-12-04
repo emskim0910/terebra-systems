@@ -323,3 +323,15 @@ section[id] { scroll-margin-top: 64px; }
 
 /* Missions lede on one line on desktop (12/3, his ask); phones wrap it */
 @media (min-width: 861px) { #missions .block-head .lede { max-width: none; } }
+
+/* How It Moves (12/3): the 2D cycle animation in place of the FIG. 7 sheet. A wide picture now, so the
+   figure column takes the rest of the row and the animation sits level with the middle of the steps. */
+@media (min-width: 1150px) {
+  #motion .split { grid-template-columns: minmax(0, 520px) minmax(0, 1fr); align-items: center; }
+  #motion .figure.cycle { width: 100%; }
+}
+/* 861 to 1149px: side by side would squeeze it under 330px, so it goes under the steps at full width */
+@media (min-width: 861px) and (max-width: 1149px) {
+  #motion .split { grid-template-columns: 1fr; }
+  #motion .figure.cycle { width: 100%; max-width: 760px; margin-top: 28px; }
+}

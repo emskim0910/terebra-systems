@@ -16,7 +16,7 @@ in this repository is licensed for reuse.
 | `assets/app.js` | The hero: draws a sequence of flat images as the page scrolls. |
 | `assets/hero/f00.webp` to `f27.webp` | The vehicle exploded, then assembling, as 28 pre-rendered pictures from one fixed view. Exterior only, hidden lines removed, no perspective. |
 | `assets/side-view.webp` | Side view of the assembled vehicle in true proportion, exterior only. |
-| `assets/figures/fig-07-advance-cycle.webp` | The advance-cycle sheet of the filed patent drawings as raster line art. (The mission-plan sheet was removed 2026-12-03 when the build video took its place.) |
+| `assets/video/gopher-cycle.*` | How It Moves: a plain 2D side-view animation of the five-step advance cycle (8 s loop, no sound), made by a renderer kept outside this repository. It replaced the FIG. 7 sheet on 2026-12-03; no patent drawing sheet is published now. |
 | `assets/video/gopher-build-full.*` | The build video in the Missions section: the vehicle in half section, assembled step by step from cutterhead to tail, 14 s, no sound. MP4 and WebM copies of the same render, and a WebP poster (its last frame). |
 | `media/**.enc` | The pictures and video above, ENCRYPTED. Git holds only these; the plain files exist only on your disk and on the published site. |
 | `tools/check_protected.py`, `tools/media.sh`, `.githooks/*`, `.github/workflows/protect.yml` | The file-protection check and the media encryption (below). |
