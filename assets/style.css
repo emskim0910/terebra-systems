@@ -350,3 +350,11 @@ html { background: var(--foot); }
   font-size: clamp(26px, 7.2vw, 92px); letter-spacing: clamp(3px, 1.1vw, 10px); padding-left: clamp(3px, 1.1vw, 10px);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Missions (12/3): the build video is now a true side view (wide, 1920 x 680), so on desktop it runs the full
+   content width under the heading and the four cards sit below it in a 2 x 2 grid. Overrides the two-column
+   split above. Phones keep the stacked layout in mobile.css. */
+@media (min-width: 861px) {
+  #missions .split { grid-template-columns: 1fr; gap: 18px; }
+  #missions .features.stack { grid-template-columns: 1fr 1fr; gap: 14px; }
+}

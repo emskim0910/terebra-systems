@@ -61,7 +61,7 @@ MANIFEST = [
     (r"(?:overview|missions|motion|status|contact)/index\.html", "text", 1 * KB, 0),
     (r"404\.html",                                     "text", 1 * KB, 0),
     (r"README\.md",                                    "text", 8 * KB, 30),
-    (r"assets/style\.css",                             "text", 20 * KB, 200),
+    (r"assets/style\.css",                             "text", 28 * KB, 200),
     (r"assets/mobile\.css",                            "text", 12 * KB, 100),
     (r"assets/app\.js",                                "text", 8 * KB, 30),
     (r"assets/side-view\.webp",                        "webp", 60 * KB, 0),
@@ -129,9 +129,9 @@ PINNED = {
     "assets/hero/f26.webp": ["ba5fc2c85faea6553e0d48e57f40a5b7cfea92ab7bc512869c3796b426befe09"],
     "assets/hero/f27.webp": ["05e3619f575163820000f1a2561ebbba51a3e110958ef4117937602b8280c2f4"],
     "assets/side-view.webp": ["0f8e2bb5d0ff8723c488f87c164dc01e7a183beda1c335ca547fb97d8256325d"],
-    "assets/video/gopher-build-full-poster.webp": ["a71367a246e520ad961003dbf88cff430d977d6b9ba6f6fbdbc92d418f5ca535"],
-    "assets/video/gopher-build-full.mp4": ["7d79c5f814ad2e671d233a8157f66eda7fac4992e19720c345a981f9cd0f1857"],
-    "assets/video/gopher-build-full.webm": ["d06e8a4cd221c661e0cfa7621e7504a4d553e74b8263cfac2853f40944656015"],
+    "assets/video/gopher-build-full-poster.webp": ["a71367a246e520ad961003dbf88cff430d977d6b9ba6f6fbdbc92d418f5ca535", "4a859e9e1cd65776cabc425932f2c857106db50868742b3b98794f8c02fed18c", "32c1ae7cf752216ca7eb067e8bc84aeadc4c8189c26bfbccee6eeadeacc19811"],
+    "assets/video/gopher-build-full.mp4": ["7d79c5f814ad2e671d233a8157f66eda7fac4992e19720c345a981f9cd0f1857", "49e9e69704f71978b49f734b153296f83fc833841ff10346f72333f0798c3a14", "ec182c9326a3b7b22ff7fade8eba57ec089dd35aa80daca72917aaeff78bc1b3"],
+    "assets/video/gopher-build-full.webm": ["d06e8a4cd221c661e0cfa7621e7504a4d553e74b8263cfac2853f40944656015", "e1966a9ff318293f480e1143f0ed03d50d2cda939f3b69031cfe65ce329019bf", "4a3570e5090ff123f5cbe7646a96d944d4634c71852605d8b6572216d7e76c63"],
 }
 WEBP_CHUNKS = {b"VP8X", b"ALPH", b"VP8 ", b"VP8L"}
 
