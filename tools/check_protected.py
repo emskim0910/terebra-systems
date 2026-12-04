@@ -96,9 +96,9 @@ PAGE_POLICY = ("default-src 'none'; script-src 'self'; style-src 'self' " + "htt
 # rule 8: every picture and video, by SHA-256. A path may list several hashes: keep the old ones so
 # past commits still pass the history check, and add the new one when a file is deliberately replaced.
 PINNED = {
-    "assets/video/gopher-cycle.mp4": ["26ab64084a13566d16385744bce12d7de44768ab0ea101acc6c6139aa60012c1"],
-    "assets/video/gopher-cycle.webm": ["08102d2aea0e190bf9938cd6412c79b1011c5efa697bf14d0ed8b6de42ea1d13"],
-    "assets/video/gopher-cycle-poster.webp": ["fdfbb93a79c99a920b3f85d7cb8d01621022c3b1c08c4535bff60bb09845a263"],
+    "assets/video/gopher-cycle.mp4": ["26ab64084a13566d16385744bce12d7de44768ab0ea101acc6c6139aa60012c1", "f790b74b6fb6213b97f61a5ddc12bfc93799055b5047d3e7e23b385d0610c800"],
+    "assets/video/gopher-cycle.webm": ["08102d2aea0e190bf9938cd6412c79b1011c5efa697bf14d0ed8b6de42ea1d13", "fc586899d92aeb55163518f0f8a583262d55fb8903b9c4bb271766bb0316eba9"],
+    "assets/video/gopher-cycle-poster.webp": ["fdfbb93a79c99a920b3f85d7cb8d01621022c3b1c08c4535bff60bb09845a263", "87d2634e1ea964115b9aa07f4b6110a1a1ba441cb4bced7dcf18d47f6fd38c2d"],
     "assets/figures/fig-07-advance-cycle.webp": ["2e644b05a4f77fe793cdfb3a9da39934917fe8df19d9e8a973f9ad0bb16767a5", "27e1ab44dad10740d37c3a03c074bc421126305f9c369de64c4efb45611b5b28"],
     "assets/hero/f00.webp": ["270e27408c215af6af3be8ff3c1a41b155cfd61aa06687695abcb9279f9b65f3"],
     "assets/hero/f01.webp": ["c44be425719a476f2a46cf29b94aa8bd0e734b059d895bdc570b80374b5e4446"],
