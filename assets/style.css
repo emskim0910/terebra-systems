@@ -358,3 +358,7 @@ html { background: var(--foot); }
   #missions .split { grid-template-columns: 1fr; gap: 18px; }
   #missions .features.stack { grid-template-columns: 1fr 1fr; gap: 14px; }
 }
+
+/* Name origin line under the footer wordmark (12/3, his words) */
+.foot-origin { margin: -6px auto 22px; max-width: 62ch; color: var(--muted); font-size: 14px; line-height: 1.55; }
+@media (min-width: 861px) { .foot-origin { max-width: none; } }   /* one line on desktop */
