@@ -335,3 +335,6 @@ section[id] { scroll-margin-top: 64px; }
   #motion .split { grid-template-columns: 1fr; }
   #motion .figure.cycle { width: 100%; max-width: 760px; margin-top: 28px; }
 }
+
+/* Contact block (12/3): the facts row with no heading above it, so no rule or gap on top */
+.contact .team { margin-top: 0; padding-top: 0; border-top: 0; }
