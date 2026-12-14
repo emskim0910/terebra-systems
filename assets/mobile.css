@@ -23,7 +23,7 @@
 
 /* Hero: drawing on top, text under it; the drawing stays pinned while the vehicle assembles */
 .hero { height: 140vh; }
-.hero-stage { grid-template-columns: 1fr; align-content: start; padding-top: 24px; gap: 8px; }
+.hero-stage { grid-template-columns: minmax(0, 1fr); align-content: start; padding-top: 24px; gap: 8px; }   /* minmax: the drawing can never widen the column */
 .hero-model { height: 41vh; order: -1; }
 h1 { font-size: clamp(30px, 9vw, 44px); }
 .cta { margin-top: 14px; }

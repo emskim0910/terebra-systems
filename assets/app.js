@@ -69,11 +69,16 @@ function draw(force) {
 
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(stage.clientWidth * dpr);
-  canvas.height = Math.round(stage.clientHeight * dpr);
+  const w = Math.round(stage.clientWidth * dpr), h = Math.round(stage.clientHeight * dpr);
+  if (!w || !h || (w === canvas.width && h === canvas.height)) return;   // not laid out yet, or unchanged
+  canvas.width = w;
+  canvas.height = h;
   draw(true);
 }
 window.addEventListener("resize", resize);
+// A phone can change the drawing's box with no resize event the page can trust (address bar sliding
+// away, rotation, a tab opened in the background); a stale canvas then shows squashed. Watch the box.
+if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
 
 // scroll in the hero drives assembly: top = exploded, end of hero = assembled
 function smoothstep(t, a, b) { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
