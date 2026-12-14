@@ -18,6 +18,12 @@
 !assets/app.js
 # pictures and video only as encrypted copies (sh tools/media.sh encrypt); the plain files stay local
 !media/**/*.enc
+# the site icon: the only plain pictures in git (rule 11 of the check)
+!assets/icons/icon-16.png
+!assets/icons/icon-32.png
+!assets/icons/icon-48.png
+!assets/icons/icon-192.png
+!assets/icons/apple-touch-icon.png
 !tools/check_protected.py
 !tools/media.sh
 !tools/site_seal.py

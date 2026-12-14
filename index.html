@@ -8,6 +8,11 @@
   <meta name="description" content="GOPHER: a self-propelled, tethered unmanned underground vehicle that anchors itself in its own bore. Patent pending." />
   <meta name="theme-color" content="#08090c" />
   <meta name="robots" content="noarchive, noimageindex, noai, noimageai" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -26,6 +31,7 @@
        Pictures and video go into git only encrypted: after changing one, run
        MEDIA_KEY=$(cat ~/gopher-media-key.txt) sh tools/media.sh encrypt   and commit media/.
        tools/check_protected.py refuses a commit that breaks this.
+       The browser-tab icon (assets/icons, the brand mark only) is the one exception: plain PNG, pinned in the check.
     3. Keep it short. One sentence under a heading, one sentence in a card.
     4. After changing assets/style.css, assets/mobile.css, or assets/app.js, raise the v= number on its line in this file
        (style.css?v=2 becomes ?v=3). Otherwise browsers show the new page with the old styling for

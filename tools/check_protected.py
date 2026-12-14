@@ -43,6 +43,11 @@ How it decides (rewritten 2026-11-24 after an independent review broke the first
      every picture and video of the published copy with an AES-256-GCM key derived from MEDIA_KEY, writes
      the key into the published app.js, and deletes the plain files, so the site serves only
      ciphertext. index.html must name media only in data- attributes, never in src or poster.
+ 11. SITE ICON (added 2026-12-14 on Ethan's word). The browser-tab icon is the one kind of picture
+     committed and served plain, because a browser fetches it by itself and cannot decrypt it. It
+     is the brand mark only (the cutter face of the top bar), never a view of the vehicle. Five PNG
+     files under assets/icons/, each pinned by SHA-256, square, at most 192 pixels, and holding
+     only the header, image and end chunks (no text, metadata or profile, nothing appended).
 """
 import hashlib
 import os
@@ -73,6 +78,7 @@ MANIFEST = [
     (r"assets/video/gopher-cycle\.mp4",                "mp4", 200 * KB, 0),
     (r"assets/video/gopher-cycle\.webm",               "webm", 200 * KB, 0),
     (r"assets/video/gopher-cycle-poster\.webp",        "webp", 60 * KB, 0),
+    (r"assets/icons/(?:icon-(?:16|32|48|192)|apple-touch-icon)\.png", "png", 12 * KB, 0),
     (r"tools/check_protected\.py",                     "text", 28 * KB, 30),
     (r"tools/media\.sh",                               "text", 4 * KB, 0),
     (r"tools/site_seal\.py",                           "text", 4 * KB, 0),
@@ -133,6 +139,16 @@ PINNED = {
     "assets/video/gopher-build-full.mp4": ["7d79c5f814ad2e671d233a8157f66eda7fac4992e19720c345a981f9cd0f1857", "49e9e69704f71978b49f734b153296f83fc833841ff10346f72333f0798c3a14", "ec182c9326a3b7b22ff7fade8eba57ec089dd35aa80daca72917aaeff78bc1b3"],
     "assets/video/gopher-build-full.webm": ["d06e8a4cd221c661e0cfa7621e7504a4d553e74b8263cfac2853f40944656015", "e1966a9ff318293f480e1143f0ed03d50d2cda939f3b69031cfe65ce329019bf", "4a3570e5090ff123f5cbe7646a96d944d4634c71852605d8b6572216d7e76c63"],
 }
+# rule 11: the site icon, the only plain pictures in git
+PINNED.update({
+    "assets/icons/apple-touch-icon.png": ["78e01902883d62a723023164f2387a4aeebb5093047a3bfc49bb4a2c7b5809b0"],
+    "assets/icons/icon-16.png": ["e39a4a875c23d719182821a083e7868a213deff2e07a659f685a17cee53dee40"],
+    "assets/icons/icon-192.png": ["f87942100c95dc4589b7c5aec0ce6ebf805616dc2656534a67c625af2f787ef4"],
+    "assets/icons/icon-32.png": ["9bb811747ba2fd5c00e163e9e669c2e38c689b374d4ea036aea78a805a8c5ebe"],
+    "assets/icons/icon-48.png": ["ded73cc61ebe48ad4e02b4d41111ab473892d92666f4f41930982af11b312c1a"],
+})
+PNG_CHUNKS = {b"IHDR", b"IDAT", b"IEND"}
+MAX_ICON = 192                   # pixels, either side of a site icon
 WEBP_CHUNKS = {b"VP8X", b"ALPH", b"VP8 ", b"VP8L"}
 
 
@@ -181,6 +197,34 @@ def rule_for(path):
         if re.fullmatch(pattern, path):
             return kind, max_bytes, max_dec
     return None
+
+
+def check_png(data):
+    if len(data) < 45 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        return ["not a PNG image"]
+    problems, pos, seen = [], 8, []
+    while pos + 12 <= len(data):
+        size = int.from_bytes(data[pos:pos + 4], "big")
+        tag = data[pos + 4:pos + 8]
+        if pos + 12 + size > len(data):
+            problems.append("PNG chunk runs past the end of the file")
+            break
+        seen.append(tag)
+        if tag not in PNG_CHUNKS:
+            problems.append("PNG holds a non-image chunk %r" % tag)
+        if tag == b"IHDR" and size == 13:
+            w = int.from_bytes(data[pos + 8:pos + 12], "big")
+            h = int.from_bytes(data[pos + 12:pos + 16], "big")
+            if w != h or w > MAX_ICON:
+                problems.append("icon is %d x %d; it must be square and at most %d pixels" % (w, h, MAX_ICON))
+        pos += 12 + size
+        if tag == b"IEND":
+            break
+    if pos != len(data):
+        problems.append("bytes left over after the PNG end chunk")
+    if seen[:1] != [b"IHDR"] or seen[-1:] != [b"IEND"] or seen.count(b"IHDR") != 1:
+        problems.append("PNG is not one complete image")
+    return problems
 
 
 def check_webp(data):
@@ -355,12 +399,14 @@ def check(path, mode, data):
         return problems
     if kind in MEDIA_KINDS and not PLAIN_MEDIA_OK[0]:
         return problems + ["a plain picture or video in a commit; commit it encrypted (sh tools/media.sh encrypt), see rule 9"]
-    if kind in MEDIA_KINDS and hashlib.sha256(data).hexdigest() not in PINNED.get(path, []):
+    if kind in MEDIA_KINDS + ("png",) and hashlib.sha256(data).hexdigest() not in PINNED.get(path, []):
         problems.append("not the pinned file (SHA-256 differs); replacing media is a guard change, see rule 8")
     if len(data) > max_bytes:
         problems.append("%d bytes, over its limit of %d" % (len(data), max_bytes))
     if kind == "empty":
         return problems
+    if kind == "png":
+        return problems + check_png(data)
     if kind == "webp":
         return problems + check_webp(data)
     if kind == "mp4":
